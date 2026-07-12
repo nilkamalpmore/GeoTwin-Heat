@@ -113,7 +113,7 @@ Provider terms remain applicable to the original source data.
 
 ## Data and code availability
 
-- **GitHub release:** `https://github.com/REPLACE_WITH_USERNAME/GeoTwin-Heat/releases/tag/v1.0.0`
+- **GitHub release:** `https://github.com/nilkamalpmore/GeoTwin-Heat/releases/tag/v1.0.0`
 - **IEEE DataPort DOI:** `REPLACE_WITH_IEEE_DATAPORT_DOI`
 
 Replace both placeholders before the repository and dataset are cited in an article.
