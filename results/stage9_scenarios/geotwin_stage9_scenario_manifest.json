@@ -1,0 +1,122 @@
+{
+  "stage": "Stage 9 - Adaptation-scenario simulation",
+  "created_at": "2026-07-12T10:07:49",
+  "input_dataset": "geotwin_stage7_modeling_dataset_2021_2025.csv",
+  "selected_model_bundle": "geotwin_stage8_selected_model_bundle.joblib",
+  "models": [
+    {
+      "name": "XGBoost Primary",
+      "fit_period": "2021-2024",
+      "role": "primary scenario-response model"
+    },
+    {
+      "name": "Linear Regression Sensitivity",
+      "fit_period": "2021-2024",
+      "role": "model-form sensitivity check"
+    }
+  ],
+  "simulation_period": "2024 validation and 2025 independent test records",
+  "features_modified": [
+    "NDVI",
+    "NDBI"
+  ],
+  "feature_safeguards": {
+    "basis": "2021-2024 training-plus-validation distribution",
+    "lower_percentile": 5,
+    "upper_percentile": 95,
+    "NDVI_bounds": [
+      0.0430824136,
+      0.6381677920000003
+    ],
+    "NDBI_bounds": [
+      -0.24484372399999998,
+      0.16593887
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "baseline",
+      "name": "Observed-feature baseline",
+      "ndvi_add": 0.0,
+      "ndbi_add": 0.0,
+      "targeted_hot_fraction": 1.0,
+      "description": "No adaptation; observed feature values."
+    },
+    {
+      "id": "greening_moderate",
+      "name": "Moderate greening",
+      "ndvi_add": 0.05,
+      "ndbi_add": 0.0,
+      "targeted_hot_fraction": 1.0,
+      "description": "Increase NDVI by 0.05, capped at the 2021\u20132024 95th percentile."
+    },
+    {
+      "id": "greening_strong",
+      "name": "Strong greening",
+      "ndvi_add": 0.1,
+      "ndbi_add": 0.0,
+      "targeted_hot_fraction": 1.0,
+      "description": "Increase NDVI by 0.10, capped at the 2021\u20132024 95th percentile."
+    },
+    {
+      "id": "reflective_proxy_moderate",
+      "name": "Moderate reflective-surface proxy",
+      "ndvi_add": 0.0,
+      "ndbi_add": -0.05,
+      "targeted_hot_fraction": 1.0,
+      "description": "Reduce NDBI by 0.05 as a spectral urban-material proxy; not a direct cool-roof albedo model."
+    },
+    {
+      "id": "reflective_proxy_strong",
+      "name": "Strong reflective-surface proxy",
+      "ndvi_add": 0.0,
+      "ndbi_add": -0.1,
+      "targeted_hot_fraction": 1.0,
+      "description": "Reduce NDBI by 0.10 as a spectral urban-material proxy; not a direct cool-roof albedo model."
+    },
+    {
+      "id": "combined_moderate",
+      "name": "Combined moderate adaptation",
+      "ndvi_add": 0.05,
+      "ndbi_add": -0.05,
+      "targeted_hot_fraction": 1.0,
+      "description": "Moderate greening plus moderate reflective-surface proxy."
+    },
+    {
+      "id": "combined_strong",
+      "name": "Combined strong adaptation",
+      "ndvi_add": 0.1,
+      "ndbi_add": -0.1,
+      "targeted_hot_fraction": 1.0,
+      "description": "Strong greening plus strong reflective-surface proxy."
+    },
+    {
+      "id": "hotspot_targeted_moderate",
+      "name": "Hotspot-targeted moderate adaptation",
+      "ndvi_add": 0.05,
+      "ndbi_add": -0.05,
+      "targeted_hot_fraction": 0.2,
+      "description": "Combined moderate changes applied only to the hottest 20% of cells within each scene."
+    }
+  ],
+  "uncertainty": {
+    "method": "scene-level nonparametric bootstrap",
+    "repetitions": 2000,
+    "interval": "95%",
+    "interpretation": "sampling variability across available scenes; not full causal or structural model uncertainty"
+  },
+  "interpretation_constraints": [
+    "Scenario effects are model-estimated counterfactual responses, not observed intervention outcomes.",
+    "NDBI reduction is only a spectral urban-material/reflectivity proxy and is not a direct cool-roof albedo representation.",
+    "NDVI and NDBI were changed independently of weather and other land-surface variables.",
+    "Tree-model responses are constrained by percentile clipping but can still reflect learned correlations rather than causal mechanisms.",
+    "Agreement with linear regression is used as a sensitivity diagnostic, not proof of causality."
+  ],
+  "outputs": [
+    "geotwin_stage9_scenario_summary.csv",
+    "geotwin_stage9_scene_scenario_effects.csv",
+    "geotwin_stage9_cell_scenario_effects_xgboost.csv",
+    "geotwin_stage9_scenario_feature_changes.csv",
+    "geotwin_stage9_linear_sensitivity_model.joblib"
+  ]
+}

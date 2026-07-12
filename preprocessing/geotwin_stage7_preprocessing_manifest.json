@@ -1,0 +1,128 @@
+{
+  "stage": "Stage 7 - Leakage-safe EDA and preprocessing",
+  "input_file": "geotwin_stage6_pixel_samples_2021_2025_merged.csv",
+  "record_count": 105251,
+  "scene_count": 33,
+  "unique_cells": 3435,
+  "spatial_blocks": 88,
+  "target": "LST_C",
+  "split_policy": {
+    "train": "2021-2023",
+    "validation": "2024",
+    "test": "2025"
+  },
+  "cross_validation": {
+    "group": "spatial_block_id",
+    "folds": 5,
+    "allocation": "greedy balanced using training-row counts",
+    "training_fold_row_counts": [
+      9562,
+      9472,
+      9467,
+      9554,
+      9572
+    ]
+  },
+  "primary_feature_set": [
+    "NDVI",
+    "NDBI",
+    "era5_overpass_air_temp_c",
+    "era5_overpass_rh_pct",
+    "era5_overpass_wind_m_s",
+    "era5_overpass_solar_w_m2",
+    "era5_48h_precip_mm",
+    "day_of_year"
+  ],
+  "extended_feature_set": [
+    "NDVI",
+    "NDBI",
+    "NDWI",
+    "era5_overpass_air_temp_c",
+    "era5_overpass_dewpoint_c",
+    "era5_overpass_rh_pct",
+    "era5_overpass_wind_m_s",
+    "era5_overpass_solar_w_m2",
+    "era5_24h_air_temp_mean_c",
+    "era5_24h_air_temp_max_c",
+    "era5_24h_rh_mean_pct",
+    "era5_24h_wind_mean_m_s",
+    "era5_48h_precip_mm",
+    "era5_6h_solar_mean_w_m2",
+    "day_of_year"
+  ],
+  "excluded_from_predictors": [
+    "cell_id",
+    "spatial_block_id",
+    "spatial_cv_fold",
+    "landsat_scene_id",
+    "landsat_date",
+    "sentinel_date",
+    "analysis_year",
+    "dataset_split",
+    "longitude",
+    "latitude",
+    "time_difference_days",
+    "overlap_coverage_percent",
+    "landsat_cloud_cover",
+    "scene_sample_count",
+    "scene_balanced_weight",
+    "lst_iqr_outlier_flag",
+    "surface_index_boundary_flag"
+  ],
+  "scaling": {
+    "method": "z-score",
+    "fit_on": "training only",
+    "parameters": {
+      "NDVI": {
+        "mean": 0.26247152951809166,
+        "std": 0.1932042903470144
+      },
+      "NDBI": {
+        "mean": 0.007143812810568374,
+        "std": 0.12571875861396176
+      },
+      "era5_overpass_air_temp_c": {
+        "mean": 31.71623654642927,
+        "std": 1.6060786640641351
+      },
+      "era5_overpass_rh_pct": {
+        "mean": 50.32245326390968,
+        "std": 10.617221426205786
+      },
+      "era5_overpass_wind_m_s": {
+        "mean": 2.29815764978317,
+        "std": 0.6062356779411731
+      },
+      "era5_overpass_solar_w_m2": {
+        "mean": 817.5919150053436,
+        "std": 48.72144757414494
+      },
+      "era5_48h_precip_mm": {
+        "mean": 0.03737286529235986,
+        "std": 0.11794367125882904
+      },
+      "day_of_year": {
+        "mean": 90.18355134692506,
+        "std": 20.94879573814133
+      }
+    }
+  },
+  "target_outlier_policy": {
+    "method": "training IQR 1.5x",
+    "lower_threshold": 30.69143303000004,
+    "upper_threshold": 52.252303189999964,
+    "action": "retain and flag; do not delete automatically"
+  },
+  "scene_weighting": {
+    "column": "scene_balanced_weight",
+    "formula": "mean scene sample count / current scene sample count",
+    "purpose": "give each accepted scene equal total influence during model fitting"
+  },
+  "multicollinearity_decision": {
+    "NDWI": "excluded from primary linear feature panel because train Pearson correlation with NDVI is approximately -0.958",
+    "lagged_weather": "retained only in extended comparison panel because several variables have very high VIF",
+    "primary_panel": "chosen for interpretability and manageable VIF"
+  },
+  "missing_values": 0,
+  "duplicate_scene_cell_keys": 0
+}

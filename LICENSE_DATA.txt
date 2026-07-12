@@ -1,0 +1,28 @@
+GeoTwin-Heat Data Licence Notice
+
+Except where otherwise stated, the original derived datasets, result tables,
+metadata and documentation in this release are made available under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+
+Licence summary and legal terms:
+https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt the licensed material for any purpose, including
+commercial use, provided that you give appropriate credit, provide a link to
+the licence and indicate whether changes were made.
+
+Suggested attribution:
+Abhijeet A. Pasi, "GeoTwin-Heat: A Multi-Year Landsat–Sentinel-2–ERA5-Land
+Dataset and GeoAI Workflow for Urban Surface-Temperature Modelling in Mumbai,
+India," version 1.0.0, 2026. Cite the IEEE DataPort DOI when available.
+
+Important third-party notice:
+This licence applies only to the original derived compilation, annotations,
+metadata, documentation and result outputs to the extent that the authors hold
+rights in them. Landsat, Sentinel-2, Cloud Score+, ERA5-Land and other source
+data remain subject to the terms and attribution requirements of their
+respective providers. This package does not relicense the underlying source
+products.
+
+Before public release, confirm that this licence is approved by all authors and
+the relevant institution.

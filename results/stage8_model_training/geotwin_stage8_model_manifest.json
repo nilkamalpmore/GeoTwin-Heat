@@ -1,0 +1,85 @@
+{
+  "stage": "Stage 8 - Baseline and GeoAI model training",
+  "created_at": "2026-07-12T09:09:27",
+  "input_file": "geotwin_stage7_modeling_dataset_2021_2025.csv",
+  "records": {
+    "train": 47627,
+    "validation": 31518,
+    "test": 26106
+  },
+  "spatial_cv_folds": 5,
+  "selection_data": "2024 validation only",
+  "independent_test": "2025",
+  "selection_metric": "scene_macro_mae",
+  "selected_model": "XGBoost Primary",
+  "selected_feature_panel": "primary",
+  "selected_features": [
+    "NDVI",
+    "NDBI",
+    "era5_overpass_air_temp_c",
+    "era5_overpass_rh_pct",
+    "era5_overpass_wind_m_s",
+    "era5_overpass_solar_w_m2",
+    "era5_48h_precip_mm",
+    "day_of_year"
+  ],
+  "selected_model_metrics": {
+    "spatial_cv_oof": {
+      "model": "XGBoost Primary",
+      "fold": "OOF",
+      "n_records": "47627",
+      "n_scenes": "15",
+      "pixel_mae": "1.9902008549142454",
+      "pixel_rmse": "2.5532247640953",
+      "pixel_r2": "0.598060807043862",
+      "weighted_mae": "2.0089790429638748",
+      "weighted_rmse": "2.5777955547792977",
+      "scene_macro_mae": "2.0089790429638748",
+      "scene_macro_rmse": "2.563804429537461",
+      "scene_mean_mae": "0.029112569165443365",
+      "bias_c": "-0.0022182104515201576"
+    },
+    "validation_2024": {
+      "model": "XGBoost Primary",
+      "evaluation_set": "2024 validation",
+      "n_records": "31518",
+      "n_scenes": "10",
+      "pixel_mae": "2.7129528636888454",
+      "pixel_rmse": "3.3767540435698913",
+      "pixel_r2": "0.45060294077838614",
+      "weighted_mae": "2.7500596463637637",
+      "weighted_rmse": "3.428501538045602",
+      "scene_macro_mae": "2.7500596463637645",
+      "scene_macro_rmse": "3.371477584328315",
+      "scene_mean_mae": "2.0353480522178438",
+      "bias_c": "0.9280083524457744"
+    },
+    "test_2025": {
+      "model": "XGBoost Primary",
+      "evaluation_set": "2025 independent test",
+      "n_records": "26106",
+      "n_scenes": "8",
+      "pixel_mae": "2.6528918510522375",
+      "pixel_rmse": "3.3613176191858676",
+      "pixel_r2": "0.23473066595024827",
+      "weighted_mae": "2.6413546110595942",
+      "weighted_rmse": "3.3446101157496892",
+      "scene_macro_mae": "2.6413546110595947",
+      "scene_macro_rmse": "3.2644976554402856",
+      "scene_mean_mae": "1.6861556490849665",
+      "bias_c": "-1.0056410537436224"
+    }
+  },
+  "software": {
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.1.3"
+  },
+  "notes": [
+    "Spatial cross-validation used Stage 7 fold assignments.",
+    "All model fitting used scene_balanced_weight.",
+    "The 2025 test set was not used for model selection.",
+    "Cell climatology is site-specific and was not eligible for deployable model selection.",
+    "XGBoost Primary was selected on 2024 validation; Multiple Linear Regression showed lower error on the untouched 2025 test, indicating temporal robustness limitations."
+  ]
+}

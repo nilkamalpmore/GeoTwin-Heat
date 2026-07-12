@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite the GeoTwin-Heat release and the associated article."
+title: "GeoTwin-Heat: A Multi-Year Landsat-Sentinel-2-ERA5-Land Dataset and GeoAI Workflow for Urban Surface-Temperature Modelling in Mumbai, India"
+type: dataset
+authors:
+  - family-names: "Pasi"
+    given-names: "Abhijeet A."
+version: 1.0.0
+date-released: 2026-07-12
+url: "https://github.com/REPLACE_WITH_USERNAME/GeoTwin-Heat"
+repository-code: "https://github.com/REPLACE_WITH_USERNAME/GeoTwin-Heat"
+keywords:
+  - urban heat
+  - land-surface temperature
+  - GeoAI
+  - digital twin
+  - Landsat
+  - Sentinel-2
+  - ERA5-Land
+  - climate adaptation
+  - Mumbai
+license: "MIT AND CC-BY-4.0"
+preferred-citation:
+  type: article
+  title: "GeoTwin-Heat: A Multi-Source GeoAI Digital Twin for Urban Surface-Temperature Monitoring and Climate-Adaptation Assessment"
+  authors:
+    - family-names: "Pasi"
+      given-names: "Abhijeet A."
+  year: 2026
+  notes: "Manuscript under preparation; replace with the final journal citation after acceptance."
