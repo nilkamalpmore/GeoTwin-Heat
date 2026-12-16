@@ -2,6 +2,21 @@
 
 All notable changes to the public GeoTwin-Heat reproducibility package are recorded here.
 
+## [1.1] — 2026-12-17
+
+Documentation release to match the revised manuscript submitted to *IEEE Access*. Code, data, models, results and figures are unchanged from 1.0.0.
+
+### Changed
+
+- `README.md`, `docs/METHODOLOGY.md`, `docs/REPRODUCIBILITY_GUIDE.md`: the original Stage 9 scenario outputs (combined moderate cooling 0.914 / 0.759 °C) are identified as superseded for the revised manuscript, which uses a corrected, direction-capped implementation (0.985 / 0.808 °C) deposited on IEEE DataPort (doi:10.21227/1x8p-m641).
+- NDBI reduction is described as a spectral sensitivity scenario, not a reflectivity or roof-albedo proxy; this supersedes the wording in the header of `code/python/stage9_simulate_adaptation.py`, which is left unchanged.
+- Model comparison wording: linear regression had lower observed 2025 MAE; it is no longer described as more robust or as generalising better. Scenario outputs are described as comparative model responses, not counterfactual or causal effects.
+- Temporal matching: the five-day criterion is stated as a calendar-date difference; acquisition-time gaps reach 5.0 days and 18 of 33 pairs use Sentinel-2 imagery acquired after the overpass.
+- Placeholders replaced: IEEE DataPort DOI and the GitHub release link.
+- `CITATION.cff`: all seven authors with ORCIDs; current article title; DataPort DOI; version 1.1.
+- `FILE_MANIFEST.csv` and `SHA256SUMS.txt` regenerated for the changed text files.
+- README: Git LFS instructions added (`git lfs pull` is required before `sha256sum -c`).
+
 ## [1.0.0] — 2026-07-12
 
 ### Added

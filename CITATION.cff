@@ -3,12 +3,42 @@ message: "If you use this dataset or code, please cite the GeoTwin-Heat release 
 title: "GeoTwin-Heat: A Multi-Year Landsat-Sentinel-2-ERA5-Land Dataset and GeoAI Workflow for Urban Surface-Temperature Modelling in Mumbai, India"
 type: dataset
 authors:
+  - family-names: "Ghule"
+    given-names: "Priyanka"
+    orcid: "https://orcid.org/0000-0001-9305-4734"
+    affiliation: "K J Somaiya School of Engineering, Somaiya Vidyavihar University, Mumbai, India"
+  - family-names: "Galphade"
+    given-names: "Manisha"
+    orcid: "https://orcid.org/0000-0001-9910-320X"
+    affiliation: "MIT Art Design and Technology University, Pune, India"
   - family-names: "More"
     given-names: "Nilkamal"
-version: 1.0.0
-date-released: 2026-07-12
+    orcid: "https://orcid.org/0000-0003-0964-9490"
+    affiliation: "K J Somaiya School of Engineering, Somaiya Vidyavihar University, Mumbai, India"
+  - family-names: "Pasi"
+    given-names: "Abhijeet"
+    orcid: "https://orcid.org/0009-0002-0841-573X"
+    affiliation: "K J Somaiya School of Engineering, Somaiya Vidyavihar University, Mumbai, India"
+  - family-names: "More"
+    given-names: "Nishant"
+    orcid: "https://orcid.org/0009-0001-5392-7526"
+    affiliation: "Endicott International College, Woosong University, Daejeon, South Korea"
+  - family-names: "Patil"
+    given-names: "Suchitra"
+    orcid: "https://orcid.org/0000-0002-3418-806X"
+    affiliation: "K J Somaiya School of Engineering, Somaiya Vidyavihar University, Mumbai, India"
+  - family-names: "Nikam"
+    given-names: "V. B."
+    orcid: "https://orcid.org/0000-0002-5809-8667"
+    affiliation: "Veermata Jijabai Technological Institute, Mumbai, India"
+version: "1.1"
+date-released: 2026-12-17
 url: "https://github.com/nilkamalpmore/GeoTwin-Heat"
 repository-code: "https://github.com/nilkamalpmore/GeoTwin-Heat"
+identifiers:
+  - type: doi
+    value: "10.21227/1x8p-m641"
+    description: "Corrected numerical supplement on IEEE DataPort"
 keywords:
   - urban heat
   - land-surface temperature
@@ -22,9 +52,21 @@ keywords:
 license: "MIT AND CC-BY-4.0"
 preferred-citation:
   type: article
-  title: "GeoTwin-Heat: A Multi-Source GeoAI Digital Twin for Urban Surface-Temperature Monitoring and Climate-Adaptation Assessment"
+  title: "GeoTwin-Heat: An Open-Data GeoAI Digital-Twin Framework for Neighbourhood-Scale Urban Surface-Temperature Monitoring and Adaptation Screening in Mumbai"
   authors:
+    - family-names: "Ghule"
+      given-names: "Priyanka"
+    - family-names: "Galphade"
+      given-names: "Manisha"
     - family-names: "More"
       given-names: "Nilkamal"
+    - family-names: "Pasi"
+      given-names: "Abhijeet"
+    - family-names: "More"
+      given-names: "Nishant"
+    - family-names: "Patil"
+      given-names: "Suchitra"
+    - family-names: "Nikam"
+      given-names: "V. B."
   year: 2026
-  notes: "Manuscript under preparation; replace with the final journal citation after acceptance."
+  notes: "Manuscript submitted to IEEE Access; replace with the final journal citation after acceptance."

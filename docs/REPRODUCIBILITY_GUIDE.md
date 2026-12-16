@@ -2,7 +2,7 @@
 
 ## 1. Verify the package
 
-From the package root:
+From the package root, after downloading the Git LFS files (`git lfs install` and `git lfs pull`; without them the large files are pointer files and the check fails):
 
 ```bash
 sha256sum -c SHA256SUMS.txt
@@ -59,7 +59,7 @@ Run:
 Expected high-level result:
 
 - 33 final accepted scene records across 2021–2025
-- Maximum Landsat–Sentinel separation below five days
+- Maximum stored calendar-date separation below five days (actual acquisition-time gaps reach 5.0 days; see `docs/METHODOLOGY.md`)
 - Minimum common valid overlap above 60%
 
 ### 3.3 Batched yearly pixel exports
@@ -119,14 +119,16 @@ Outputs are written to:
 - `results/stage9_scenarios/`
 - `models/geotwin_stage9_linear_sensitivity_model.joblib`
 
-Expected combined-moderate effects for 2024–2025:
+Expected combined-moderate effects for 2024–2025 from this original script:
 
 - XGBoost: approximately 0.914 °C cooling
 - Linear regression: approximately 0.759 °C cooling
 
+The revised manuscript reports 0.985 °C and 0.808 °C from the corrected scenario implementation in the IEEE DataPort supplement (doi:10.21227/1x8p-m641). Use that implementation to reproduce the manuscript's scenario results.
+
 ## 6. Publication figures
 
-The supplied figures are in `figures/stage10_600dpi/`. All PNG files were exported at 600 dpi. Refer to `geotwin_stage10_figure_manifest.csv` for captions.
+The supplied figures are in `figures/stage10_600dpi/`. All PNG files were exported at 600 dpi. Refer to `geotwin_stage10_figure_manifest.csv` for captions. These figures were made from the original Stage 9 outputs; the figures in the revised manuscript use the corrected scenario outputs.
 
 ## 7. GitHub preparation
 
@@ -145,7 +147,7 @@ Then commit and push in manageable groups.
 
 ## 8. IEEE DataPort preparation
 
-The companion archive `GeoTwin_Heat_DataPort_v1.0.0.zip` contains the same structured release. Before publishing:
+Completed. The corrected numerical supplement is published on IEEE DataPort (doi:10.21227/1x8p-m641). The checklist used before publishing was:
 
 1. Replace GitHub and DOI placeholders in `README.md` and `CITATION.cff`.
 2. Add all authors and affiliations.

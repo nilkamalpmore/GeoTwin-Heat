@@ -25,7 +25,7 @@ This dictionary describes the principal columns used in the final scene inventor
 | `sentinel_date` | YYYY-MM-DD | Acquisition date of the nearest accepted Sentinel-2 daily mosaic. |
 | `month` | integer | Landsat acquisition month. |
 | `day_of_year` | integer | Landsat acquisition day within the year. |
-| `time_difference_days` | days | Absolute Landsat–Sentinel temporal separation. Final accepted records are within five days. |
+| `time_difference_days` | days | Absolute Landsat–Sentinel separation computed from stored calendar dates. Final accepted records are within five days. It is not a verified acquisition-time lag. |
 
 ## Scene and quality fields
 

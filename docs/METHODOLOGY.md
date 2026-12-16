@@ -14,7 +14,7 @@ Sentinel-2 Surface Reflectance Harmonized imagery was linked to Cloud Score+. Sc
 
 ## Stage 3 — Temporal matching
 
-Each Landsat observation was matched to the nearest accepted Sentinel-2 daily mosaic. The final quality criteria were a temporal difference of no more than five days and common spatial overlap of at least 60%.
+Each Landsat observation was matched to the nearest accepted Sentinel-2 daily mosaic. The final quality criteria were a calendar-date difference of no more than five days and common spatial overlap of at least 60%. These differences use stored calendar dates. Acquisition times re-exported for the revised manuscript show gaps of up to 5.0 days, and in 18 of the 33 accepted pairs the Sentinel-2 imagery was acquired after the Landsat overpass; the three-hour ERA5-Land overpass mean also includes hours after the overpass. Results therefore describe retrospective estimation of observed scenes.
 
 ## Stage 4 — ERA5-Land integration
 
@@ -49,7 +49,7 @@ The models were:
 - XGBoost Primary
 - XGBoost Extended
 
-Model selection used 2024 validation scene-macro MAE, with pixel RMSE as a tiebreaker. The 2025 test set was not used during selection. XGBoost Primary was selected, although Multiple Linear Regression generalised better in the independent 2025 period.
+Model selection used 2024 validation scene-macro MAE, with pixel RMSE as a tiebreaker. The 2025 test set was not used during selection. XGBoost Primary had the lowest 2024 scene-macro MAE, only 0.007 °C below Multiple Linear Regression (paired scene-bootstrap 95% interval −0.303 to 0.279 °C), and was retained as the nonlinear reference. On the 2025 test, Multiple Linear Regression had lower observed MAE (2.377 against 2.653 °C).
 
 Primary features:
 
@@ -64,11 +64,11 @@ Primary features:
 
 ## Stage 9 — Adaptation scenarios
 
-The selected XGBoost model and a linear-regression sensitivity model were fitted on 2021–2024 and applied to 2024–2025 records. Scenario values were clipped to the 5th–95th percentile range of the model-fitting period.
+The selected XGBoost model and a linear-regression sensitivity model were fitted on 2021–2024 and applied to 2024–2025 records. In the original Stage 9 script released here, scenario values were clipped to the 5th–95th percentile range of the model-fitting period. The corrected implementation used for the revised manuscript (IEEE DataPort supplement, doi:10.21227/1x8p-m641) caps each change in the requested direction only, so baseline values already outside that range are not moved into it.
 
-Scenarios included moderate and strong greening, moderate and strong NDBI-based reflective-surface proxies, combined scenarios and a hotspot-targeted moderate scenario. Negative scenario-minus-baseline temperature represents model-estimated cooling.
+Scenarios included moderate and strong greening, moderate and strong NDBI-reduction sensitivity scenarios, combined scenarios and a hotspot-targeted moderate scenario. NDBI reduction represents lower built-up spectral intensity; it is not a proxy for reflectivity or roof albedo and not a cool-roof simulation. Negative scenario-minus-baseline temperature represents model-estimated cooling.
 
-The preferred reporting scenario is combined moderate adaptation. It produced 0.914 °C estimated cooling with XGBoost and 0.759 °C with linear regression. These outputs are counterfactual model responses, not causal intervention measurements.
+The preferred reporting scenario is combined moderate adaptation. The original Stage 9 outputs in this repository give 0.914 °C estimated cooling with XGBoost and 0.759 °C with linear regression. The corrected implementation used in the revised manuscript gives 0.985 °C and 0.808 °C. These outputs are comparative model responses with weather held fixed, not causal intervention effects.
 
 ## Stage 10 — Spatial outputs
 
@@ -90,4 +90,4 @@ Nine publication figures were exported at 600 dpi. The plotting environment used
 - Only 33 accepted scenes are available, with three in 2021.
 - ERA5-Land provides regional meteorological context rather than hyperlocal station measurements.
 - Scenario perturbations alter selected input features while holding weather fixed.
-- NDBI is a spectral proxy and not a direct roof-albedo parameter.
+- NDBI reduction is a spectral sensitivity scenario; NDBI does not measure reflectivity or roof albedo.
