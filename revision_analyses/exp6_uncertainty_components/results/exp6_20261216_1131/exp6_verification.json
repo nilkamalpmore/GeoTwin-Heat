@@ -1,0 +1,242 @@
+{
+  "experiment": "6 - uncertainty components (design note v2; log #14, #15)",
+  "protocol_version": "v1.6",
+  "scope": "a transparent set of uncertainty and sensitivity components; not a quantification of all uncertainty; no component is pooled with another",
+  "provenance": {
+    "data_sha256": "f5c5fab5b333bcd1dc11bd944ea1d58c1a9ff1491d59eef106756eadb6f73ff7",
+    "bundle_sha256": "b4b74b44260b99dfb6c3397dc84fd029494ff0ee22c9bcfff31322588643407e",
+    "protocol_sha256": "b799e4d03d71fcc437c0ee47195f121cfa28b0cd65b4d96ffcbcb5494b483734",
+    "script_sha256": "f66e2c069f0e61998f063f1e0455be99b0e6217d148ea45fbec5b6450e1de529",
+    "python": "3.12.3",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.1.3"
+  },
+  "not_quantified": [
+    "LST retrieval error",
+    "intervention realisability (scenarios are spectral sensitivity tests, not interventions)",
+    "hyperparameter tuning and model selection (hyperparameters and the two model families are fixed)",
+    "matching-rule effects on cooling (Experiment 3 covers accuracy only)",
+    "spatial support (Experiment 9 is an accuracy sensitivity analysis, not a cooling-uncertainty component)",
+    "temporal dependence among scenes (all intervals are approximate)"
+  ],
+  "matching_rules": "Experiment 3 (Table 14) gives matching-rule sensitivity of accuracy only; its effect on scenario cooling was not computed and is not quantified.",
+  "validation": {
+    "identity_observed": {
+      "records": 105251,
+      "cells": 3435,
+      "blocks": 88,
+      "scenes": 33,
+      "split_records": {
+        "train": 47627,
+        "validation": 31518,
+        "test": 26106
+      },
+      "split_scenes": {
+        "test": 8,
+        "train": 15,
+        "validation": 10
+      }
+    },
+    "identity_matches_reference": true,
+    "year_split_consistent": true,
+    "duplicate_cell_scene_pairs": 0,
+    "nonfinite_values": 0,
+    "nonpositive_weights": 0
+  },
+  "bounds": {
+    "NDVI": [
+      0.0430824136,
+      0.6381677920000003
+    ],
+    "NDBI": [
+      -0.24484372399999998,
+      0.16593887
+    ]
+  },
+  "model_source": {
+    "xgboost": "saved Stage 8 bundle",
+    "linear": "weighted refit on 2021-2024 (deterministic)"
+  },
+  "reproduction": [
+    {
+      "item": "Table 9 xgboost / greening_moderate",
+      "reproduced": 0.2412,
+      "published": 0.241,
+      "pass": true
+    },
+    {
+      "item": "Table 9 linear / greening_moderate",
+      "reproduced": 0.0601,
+      "published": 0.06,
+      "pass": true
+    },
+    {
+      "item": "Table 9 xgboost / greening_strong",
+      "reproduced": 0.4599,
+      "published": 0.46,
+      "pass": true
+    },
+    {
+      "item": "Table 9 linear / greening_strong",
+      "reproduced": 0.1185,
+      "published": 0.118,
+      "pass": true
+    },
+    {
+      "item": "Table 9 xgboost / ndbi_reduction_moderate",
+      "reproduced": 0.871,
+      "published": 0.871,
+      "pass": true
+    },
+    {
+      "item": "Table 9 linear / ndbi_reduction_moderate",
+      "reproduced": 0.7477,
+      "published": 0.748,
+      "pass": true
+    },
+    {
+      "item": "Table 9 xgboost / ndbi_reduction_strong",
+      "reproduced": 1.7194,
+      "published": 1.719,
+      "pass": true
+    },
+    {
+      "item": "Table 9 linear / ndbi_reduction_strong",
+      "reproduced": 1.4699,
+      "published": 1.47,
+      "pass": true
+    },
+    {
+      "item": "Table 9 xgboost / combined_moderate",
+      "reproduced": 0.9849,
+      "published": 0.985,
+      "pass": true
+    },
+    {
+      "item": "Table 9 linear / combined_moderate",
+      "reproduced": 0.8078,
+      "published": 0.808,
+      "pass": true
+    },
+    {
+      "item": "Table 9 xgboost / combined_strong",
+      "reproduced": 1.715,
+      "published": 1.715,
+      "pass": true
+    },
+    {
+      "item": "Table 9 linear / combined_strong",
+      "reproduced": 1.5883,
+      "published": 1.588,
+      "pass": true
+    },
+    {
+      "item": "Table 9 xgboost / hotspot_targeted_moderate",
+      "reproduced": 0.3861,
+      "published": 0.386,
+      "pass": true
+    },
+    {
+      "item": "Table 7 linear 2025 MAE",
+      "reproduced": 2.3775,
+      "published": 2.377,
+      "pass": true
+    },
+    {
+      "item": "Table 7 xgboost 2025 MAE",
+      "reproduced": 2.6529,
+      "published": 2.653,
+      "pass": true
+    }
+  ],
+  "reference_fit_check": {
+    "status": "compared",
+    "max_abs_prediction_difference": 0.0,
+    "mean_abs_prediction_difference": 0.0,
+    "target_differences": {
+      "cooling:greening_moderate|pooled_2024_2025": 0.0,
+      "cooling:greening_moderate|2024": 0.0,
+      "cooling:greening_moderate|2025": 0.0,
+      "cooling:greening_strong|pooled_2024_2025": 0.0,
+      "cooling:greening_strong|2024": 0.0,
+      "cooling:greening_strong|2025": 0.0,
+      "cooling:ndbi_reduction_moderate|pooled_2024_2025": 0.0,
+      "cooling:ndbi_reduction_moderate|2024": 0.0,
+      "cooling:ndbi_reduction_moderate|2025": 0.0,
+      "cooling:ndbi_reduction_strong|pooled_2024_2025": 0.0,
+      "cooling:ndbi_reduction_strong|2024": 0.0,
+      "cooling:ndbi_reduction_strong|2025": 0.0,
+      "cooling:combined_moderate|pooled_2024_2025": 0.0,
+      "cooling:combined_moderate|2024": 0.0,
+      "cooling:combined_moderate|2025": 0.0,
+      "cooling:combined_strong|pooled_2024_2025": 0.0,
+      "cooling:combined_strong|2024": 0.0,
+      "cooling:combined_strong|2025": 0.0,
+      "cooling:hotspot_targeted_moderate|pooled_2024_2025": 0.0,
+      "cooling:hotspot_targeted_moderate|2024": 0.0,
+      "cooling:hotspot_targeted_moderate|2025": 0.0,
+      "mae_pixel|2025": 0.0,
+      "mae_scene_macro|2025": 0.0
+    },
+    "material": false,
+    "materiality_threshold_c": 0.0015,
+    "proceeded_after_investigation": false,
+    "note": "reported separately from sampling variability; bootstrap refits are centred on refits"
+  },
+  "model_fit": {
+    "n_refits": 1000,
+    "training_scenes": 25,
+    "withholding_rule": "intervals withheld if more than 1% of draws are not 'ok' for a model (implementation choice, not registered)",
+    "row_order": "canonical: drawn multiset sorted by scene ID, k adjacent copies of a scene drawn k times, each scene's rows in file order; the same order for both models",
+    "status_counts": {
+      "linear|ok": 1000,
+      "xgboost|ok": 1000
+    }
+  },
+  "year_blocked": {
+    "n_draws": 1000,
+    "distinct_combinations": 34,
+    "fits_computed": 34,
+    "combination_frequencies": {
+      "2021-2022-2023-2024": 99,
+      "2021-2023-2024-2024": 56,
+      "2022-2022-2023-2024": 56,
+      "2021-2021-2022-2024": 50,
+      "2021-2022-2022-2024": 50,
+      "2022-2023-2023-2024": 50,
+      "2021-2021-2023-2024": 45,
+      "2021-2022-2023-2023": 45,
+      "2021-2022-2022-2023": 44,
+      "2021-2022-2024-2024": 44,
+      "2022-2023-2024-2024": 43,
+      "2021-2021-2022-2023": 39,
+      "2021-2023-2023-2024": 33,
+      "2021-2021-2022-2022": 31,
+      "2022-2022-2023-2023": 25,
+      "2021-2021-2023-2023": 22,
+      "2021-2024-2024-2024": 22,
+      "2023-2023-2024-2024": 21,
+      "2021-2021-2024-2024": 21,
+      "2021-2021-2021-2024": 21,
+      "2021-2023-2023-2023": 19,
+      "2022-2022-2024-2024": 19,
+      "2022-2022-2022-2023": 19,
+      "2021-2021-2021-2022": 18,
+      "2023-2024-2024-2024": 17,
+      "2021-2021-2021-2023": 17,
+      "2022-2024-2024-2024": 15,
+      "2021-2022-2022-2022": 14,
+      "2023-2023-2023-2024": 14,
+      "2022-2023-2023-2023": 12,
+      "2022-2022-2022-2024": 8,
+      "2023-2023-2023-2023": 5,
+      "2024-2024-2024-2024": 4,
+      "2021-2021-2021-2021": 2
+    },
+    "label": "limited sensitivity check (four years); no interval is interpreted"
+  },
+  "status": "complete"
+}

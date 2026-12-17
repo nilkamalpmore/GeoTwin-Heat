@@ -2,6 +2,20 @@
 
 All notable changes to the public GeoTwin-Heat reproducibility package are recorded here.
 
+## [1.2] — 2026-12-17
+
+Adds the Experiment 6 revision analysis. Existing files are unchanged apart from this changelog, `README.md`, `CITATION.cff` and the integrity files.
+
+### Added
+
+- `revision_analyses/exp6_uncertainty_components/`: analysis script (SHA-256 f66e2c06…), 36 unit and integration tests, registered protocol v1.6, design note, README, and all outputs and the console log of the run reported in the manuscript (16 December 2026).
+
+### Changed
+
+- `README.md`: new "Revision analyses" section; repository structure and release link updated.
+- `CITATION.cff`: version 1.2.
+- `FILE_MANIFEST.csv` and `SHA256SUMS.txt`: new files registered.
+
 ## [1.1] — 2026-12-17
 
 Documentation release to match the revised manuscript submitted to *IEEE Access*. Code, data, models, results and figures are unchanged from 1.0.0.

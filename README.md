@@ -1,8 +1,8 @@
-# GeoTwin-Heat v1.1
+# GeoTwin-Heat v1.2
 
 **A multi-year Landsat–Sentinel-2–ERA5-Land dataset and GeoAI workflow for urban surface-temperature modelling and adaptation screening in Mumbai, India.**
 
-> **What changed in v1.1.** This release corrects the documentation to match the revised manuscript submitted to *IEEE Access*. The code, data, models, results and figures are unchanged from v1.0.0; only the documentation, `CITATION.cff` and the integrity files (`FILE_MANIFEST.csv`, `SHA256SUMS.txt`) were updated. See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) and the notes under [Scenario outputs in this repository](#scenario-outputs-in-this-repository).
+> **What changed in v1.2.** This release adds the code, tests and outputs of Experiment 6 (uncertainty components), a revision analysis reported in the revised manuscript, in [`revision_analyses/exp6_uncertainty_components/`](revision_analyses/exp6_uncertainty_components/). Release v1.1 corrected the documentation to match the revised manuscript submitted to *IEEE Access*. Apart from these additions, the code, data, models, results and figures are unchanged from v1.0.0. See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) and the notes under [Scenario outputs in this repository](#scenario-outputs-in-this-repository).
 
 ## Overview
 
@@ -49,6 +49,10 @@ The header of the original Stage 9 script describes NDBI reduction as an "urban-
 
 The stored `landsat_date` and `sentinel_date` fields are calendar dates. Acquisition times re-exported for the revision show gaps of up to 5.0 days between a Landsat overpass and its matched Sentinel-2 granules, and in 18 of the 33 accepted pairs the Sentinel-2 imagery was acquired after the overpass. The three-hour ERA5-Land "overpass" mean also includes hours after the overpass. The results therefore describe retrospective estimation of observed scenes, not prediction using only information available at the overpass time.
 
+## Revision analyses
+
+[`revision_analyses/exp6_uncertainty_components/`](revision_analyses/exp6_uncertainty_components/) contains the script, 36 tests, registered protocol, design note and complete outputs of Experiment 6, which separates the uncertainty components of the scenario-cooling and accuracy results (Supplementary Section S10 of the revised manuscript; step E of its Algorithm 1). Its README explains how to rerun it. The other revision analyses are described in the manuscript's Supplementary Material; their verification code is in the IEEE DataPort supplement.
+
 ## Repository structure
 
 ```text
@@ -60,6 +64,7 @@ GeoTwin-Heat/
 ├── results/              Stage 8 model results and original Stage 9 scenario outputs
 ├── figures/              Figures exported at 600 dpi with the original Stage 9 outputs
 ├── docs/                 Data dictionary, methodology, reproduction guide and changelog
+├── revision_analyses/    Experiment 6 code, tests and outputs (added in v1.2)
 ├── FILE_MANIFEST.csv     File inventory with sizes and SHA-256 hashes
 └── SHA256SUMS.txt        Integrity checksums
 ```
@@ -140,7 +145,7 @@ Provider terms remain applicable to the original source data.
 
 ## Data and code availability
 
-- **GitHub release:** `https://github.com/nilkamalpmore/GeoTwin-Heat/releases/tag/v1.1`
+- **GitHub release:** `https://github.com/nilkamalpmore/GeoTwin-Heat/releases/tag/v1.2` (v1.1: documentation aligned with the revised manuscript)
 - **IEEE DataPort (corrected numerical supplement, 4 October 2026):** doi:[10.21227/1x8p-m641](https://doi.org/10.21227/1x8p-m641). It contains the prepared modelling dataset and preprocessing manifest, reproduced model outputs, the corrected scenario implementation and outputs, diagnostic results and checksums. Download requires IEEE DataPort authentication.
 
 ## Recommended citation
